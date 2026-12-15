@@ -1,0 +1,125 @@
+.pallet-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 380 / 162;
+  object-fit: cover;
+  object-position: center 58%;
+}
+#projects .filters { flex-wrap: wrap; max-width: 100%; }
+.pv-lab {
+  --pv-ink: #1b2a27;
+  --pv-line: #d2d9d2;
+  --pv-accent: #245d50;
+  display: grid;
+  gap: clamp(20px, 4vw, 42px);
+  color: var(--pv-ink);
+}
+.pv-lab [hidden] { display: none !important; }
+.pv-panel {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 36px);
+  background: #fff;
+  border: 1px solid var(--pv-line);
+  border-radius: 7px;
+}
+.pv-head, .pv-film-foot, .pv-deck-nav, .pv-figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.pv-head { margin-bottom: 18px; }
+.pv-head > div { flex: 1 1 330px; min-width: 0; }
+.pv-head h3 { margin: 0; font-size: clamp(1.22rem, 2vw, 1.67rem); line-height: 1.35; }
+.pv-head p, .pv-panel > p { margin: 6px 0 0; font-size: 1rem; color: #53635a; line-height: 1.65; }
+.pv-head h3, .pv-deck { scroll-margin-top: 90px; }
+.pv-panel button, .pv-panel select { font: inherit; }
+.pv-player {
+  overflow: hidden;
+  background: #141918;
+  border: 1px solid #202722;
+  border-radius: 4px;
+}
+.pv-player video, .pv-slide-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #141918;
+}
+.pv-film-foot { margin-top: 14px; }
+.pv-chapters, .pv-pager { display: flex; flex-wrap: wrap; gap: 7px; }
+.pv-chapters button, .pv-pager button, .pv-panel select, .pv-clip-toggle {
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1px solid #becbc3;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--pv-ink);
+  cursor: pointer;
+  font-size: .9rem;
+}
+.pv-chapters button { display: inline-flex; align-items: baseline; gap: 6px; }
+.pv-chapters button span {
+  color: var(--pv-accent);
+  font: 600 .84rem/1.4 ui-monospace, monospace;
+}
+.pv-chapters button:hover, .pv-pager button:enabled:hover, .pv-clip-toggle:hover { background: #edf4ec; }
+.pv-chapters button[aria-current] { border-color: #7aa391; background: #eaf4ee; }
+.pv-pager button:disabled { color: #777e79; border-color: #e2e5e2; background: #f6f7f6; cursor: default; }
+.pv-lab .pv-link {
+  border: 0;
+  border-bottom: 1px solid #8ba597;
+  border-radius: 0;
+  padding: 4px 0;
+  color: var(--pv-accent);
+  background: transparent;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.pv-download {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--pv-accent);
+  font-weight: 650;
+  font-size: .93rem;
+}
+.pv-download span { font-weight: 400; font-size: .83rem; color: #5d6c62; }
+.pv-download:hover, .pv-link:hover { text-decoration: underline; }
+.pv-deck-nav {
+  border-top: 1px solid var(--pv-line);
+  padding-top: 14px;
+  margin-bottom: 14px;
+}
+.pv-deck-nav label { display: flex; align-items: center; gap: 9px; min-width: 0; color: #52645a; font-size: .9rem; }
+.pv-panel select { min-width: 0; max-width: min(100%, 26em); }
+.pv-figure { min-width: 0; margin: 0; }
+.pv-sheet {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--pv-line);
+  background: #f1f2ed;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.pv-sheet img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pv-figure figcaption { margin-top: 9px; color: #5c6860; font-size: .85rem; line-height: 1.5; }
+.pv-figure figcaption span:first-child { color: var(--pv-ink); font-weight: 600; }
+.pv-clip-toggle { margin-top: 12px; color: var(--pv-accent); font-weight: 600; }
+.pv-lab :is(a,button,select):focus-visible { outline: 2px solid #137252; outline-offset: 3px; }
+@media (max-width: 570px) {
+  .pv-head { align-items: start; }
+  .pv-head > div { flex-basis: 100%; }
+  .pv-deck-nav label { flex: 1 1 100%; flex-wrap: wrap; }
+  .pv-panel select { max-width: 100%; }
+  .pv-film-foot { align-items: start; }
+  .pv-figure figcaption { gap: 3px 12px; }
+}

@@ -1,0 +1,37 @@
+.svl{--svl-ink:#293339;--svl-line:#d8ddd9;--svl-blue:#304e56;margin-bottom:28px;color:var(--svl-ink);min-width:0}
+.svl h3,.svl h4,.svl h5,.svl p,.svl dl,.svl dd{margin:0}
+.svl button,.svl select,.svl summary{font:inherit}
+.svl-banner{background:#243c42;color:#f7f8f5;padding:20px 23px;border-radius:7px}
+.svl-banner>div{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.svl-banner label{font-size:.86rem;color:#e5ebe9}
+.svl-banner select{border:1px solid #a5b3b5;border-radius:4px;padding:5px 28px 5px 10px;background:#fff;color:#203438;max-width:100%;min-height:37px}
+.svl-banner h3{font-size:clamp(1.25rem,2.35vw,1.68rem);line-height:1.4;margin:.75rem 0 .3rem}
+.svl-banner p{font-size:.85rem;line-height:1.55;color:#d4dfdc}
+.svl-turns{display:flex;align-items:stretch;border-bottom:1px solid var(--svl-line);gap:4px;margin:13px 0 16px;overflow-x:auto;scrollbar-width:thin}
+.svl-turns button{display:grid;justify-items:start;text-align:left;white-space:nowrap;color:#4b5b59;background:transparent;border:0;border-bottom:3px solid transparent;padding:6px 12px;min-height:42px;font-size:.91rem;font-weight:650}
+.svl-turns button small{font:normal .74rem/1.5 var(--mono);color:#586660}
+.svl-turns [aria-current=step]{border-color:#ca5b26;background:#faf0e8;color:#843a1b}
+.svl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.svl-grid>section{min-width:0}.svl-grid h4{font-size:1.08rem;margin-bottom:9px;line-height:1.4}
+.svl-dialog{padding-right:19px;border-right:1px solid var(--svl-line)}
+.svl-bubble{border:1px solid transparent;border-radius:6px;padding:11px 13px;margin:8px 0}
+.svl-bubble small,.svl-evidence strong,.svl-handoff{font-size:.8rem;color:#495854}
+.svl-bubble p,.svl-observe p,.svl-evidence li,.svl-observe li,.svl-history p{font-size:.93rem;line-height:1.65}
+.svl-merchant{background:#edf2f0;margin-left:9%}.svl-merchant small{color:#3e6155}.svl-reply{background:#faf9f4;border-color:#e3e2d7;margin-right:4%}.svl-reply small{color:#695438}
+.svl-evidence{border-top:1px solid var(--svl-line);padding-top:8px;margin:12px 0 0}
+.svl ul{padding-left:1.2rem;margin:4px 0}.svl-evidence li{font-size:.86rem;line-height:1.55;margin-bottom:3px}
+.svl-route{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:.8rem}.svl-route span{color:#7b847e}
+.svl-route button,.svl-pager button{border:1px solid #b9c5bf;background:white;color:#334640;border-radius:4px;padding:5px 8px;min-height:35px}
+.svl-route [aria-pressed=true],.svl-pager [data-svl-next]{color:white;background:#304e56;border-color:#304e56}
+.svl-why{color:#465751;font-size:.87rem;line-height:1.55;margin:8px 0!important}
+.svl-observe{padding:11px 14px;background:#f4f6f3;border-left:3px solid #79968a}
+.svl-observe h5{font-size:.98rem;color:#2c453a}.svl-fact{margin-top:7px}.svl-fact dt{font-size:.77rem;color:#57655c}.svl-fact dd{font-size:.9rem;line-height:1.55;overflow-wrap:anywhere}
+.svl-limit,.svl-handoff{display:block;margin-top:8px!important}.svl-limit{color:#79502c}
+.svl-contract,.svl-history{margin-top:10px;color:#664433}.svl-contract summary,.svl-history summary{font-size:.87rem;cursor:pointer;width:fit-content}
+.svl-contract pre{margin:8px 0;background:#26383a;color:#f6f8f6;padding:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow-y:auto;font:.8rem/1.6 var(--mono);border-radius:4px}
+.svl-history{margin:5px 0}.svl-history p{padding:5px 0;font-size:.82rem}
+.svl-pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--svl-line);padding:13px 0;margin-top:7px}
+.svl-pager button{font-size:.88rem;padding-inline:14px}.svl button:disabled{opacity:.45}.svl-pager span{margin-left:auto;font-size:.82rem;color:#58635c}
+@media(max-width:780px){.svl-grid{grid-template-columns:1fr;gap:19px}.svl-dialog{border-right:0;padding-right:0}.svl-inspect{border-top:1px solid var(--svl-line);padding-top:12px}.svl-banner{padding:13px 15px}.svl-turns button{padding-inline:8px}}
+@media(max-width:410px){.svl-turns{gap:0}.svl-turns button{font-size:.81rem;padding-inline:6px}.svl-bubble{padding:8px 9px}.svl-merchant{margin-left:4%}.svl-reply{margin-right:0}.svl-pager button{padding-inline:7px}.svl-route{gap:3px}}
+.sv-free{margin:1.4rem 0 0;padding:1rem 1.15rem;border:1px solid #cdd5cf;border-radius:6px;background:#f7f8f4}.sv-free>summary{color:#304c43;font-weight:650;cursor:pointer}.sv-free[open]>summary{margin-bottom:1rem}.sv-free .demo-panel{background:white}

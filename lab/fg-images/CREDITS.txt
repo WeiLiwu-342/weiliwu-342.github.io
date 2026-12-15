@@ -1,0 +1,19 @@
+Oxford-IIIT Pet Dataset · held-out example photographs
+
+Dataset by Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar (CVPR 2012, Cats and Dogs).
+Source: https://www.robots.ox.ac.uk/~vgg/data/pets/
+Original JPEG archive: https://thor.robots.ox.ac.uk/~vgg/data/pets/images.tar.gz
+Test split: https://thor.robots.ox.ac.uk/~vgg/data/pets/annotations.tar.gz (annotations/test.txt)
+Copyright in the photographs remains with their original owners.
+License for the supplied photographs and derived WebP files: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+WebP display copies apply EXIF orientation, preserve aspect ratio, and are re-encoded; no cropping, compositing, retouching or generative edits.
+The originals/ directory contains the exact JPEG bytes from the Oxford archive.
+
+british-shorthair-1.webp — originals/British_Shorthair_89.jpg — British Shorthair — Oxford-IIIT Pet Dataset · Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+british-shorthair-2.webp — originals/British_Shorthair_29.jpg — British Shorthair — Oxford-IIIT Pet Dataset · Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+russian-blue-1.webp — originals/Russian_Blue_24.jpg — Russian Blue — Oxford-IIIT Pet Dataset · Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+russian-blue-2.webp — originals/Russian_Blue_204.jpg — Russian Blue — Oxford-IIIT Pet Dataset · Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+siamese-1.webp — originals/Siamese_25.jpg — Siamese — Oxford-IIIT Pet Dataset · Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+siamese-2.webp — originals/Siamese_97.jpg — Siamese — Oxford-IIIT Pet Dataset · Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+birman-1.webp — originals/Birman_71.jpg — Birman — Oxford-IIIT Pet Dataset · Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
+birman-2.webp — originals/Birman_76.jpg — Birman — Oxford-IIIT Pet Dataset · Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman, C. V. Jawahar
