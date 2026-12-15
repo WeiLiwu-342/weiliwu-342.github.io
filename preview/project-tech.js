@@ -1,3 +1,11 @@
+window.portfolioJobRoles = [
+  'Agent 开发工程师',
+  'Agent 算法工程师',
+  '大模型应用开发工程师',
+  '大模型算法工程师',
+  'AI 全栈工程师',
+]
+
 window.portfolioProjectTech = {
   pallet: [
     { name: 'YOLOv8 部件检测', detail: '分别检测托盘前沿和脚块，再按照几何位置把同一托盘的左、中、右三个脚块归为一组。相邻脚块之间是两个叉孔的候选区域。' },

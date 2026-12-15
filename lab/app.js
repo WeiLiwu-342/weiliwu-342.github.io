@@ -4,6 +4,12 @@
   const home=document.querySelector('#home-view');
   const details=document.querySelector('#detail-view');
   const grid=document.querySelector('#project-grid');
+  const jobRoles=home.querySelector('.job-roles ul');
+  for(const role of window.portfolioJobRoles){
+    const item=document.createElement('li');
+    item.textContent=role;
+    jobRoles.append(item);
+  }
   let mounted=null;
   let detachFlow;
   document.querySelector('.skip').addEventListener('click',event=>{

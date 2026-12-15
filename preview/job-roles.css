@@ -1,0 +1,33 @@
+.job-roles {
+  max-width: 35rem;
+  margin: 1.4rem 0;
+  font-size: clamp(.9rem, 1.06vw, 1.06rem);
+}
+.job-roles h4 {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 0 0 .8em;
+  font-size: .88rem;
+  font-weight: 550;
+  line-height: 1.5;
+  color: var(--mint, var(--accent));
+  letter-spacing: .08em;
+}
+.job-roles h4::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.job-roles ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10.25em, 100%), 1fr));
+  gap: .42em 1em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.job-roles li { text-wrap: balance; }
