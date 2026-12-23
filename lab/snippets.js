@@ -1,7 +1,7 @@
 window.demoExcerpts = {
   "service": {
-    "caption": "演示工作台用这段代码把本轮主需、交易参数、浅层计划和取证开关装入下游任务。",
-    "code": "function contract(turn) {\n  return {\n    '主需问题列表': [{'业务域':turn.domain,'主需问题':turn.need,'用户诉求':[{\n      '诉求':turn.intent,'关键参数':turn.params,\n      '浅层规划':{'objective':turn.objective,'steps':turn.steps}\n    }]}],\n    requires_further_investigation:turn.investigation\n  };\n}"
+    "caption": "这段代码把商家诉求与执行计划交给下游，并根据取证开关选择处理路径。工具回执只进入执行和答复阶段。",
+    "code": window.servicePlanner.contract.toString() + "\n\n" + window.servicePlanner.route.toString()
   },
   "energy": {
     "caption": "先检查整个日期范围的覆盖度。覆盖不全时，回退分支重新取完整区间，避免重复累加。",

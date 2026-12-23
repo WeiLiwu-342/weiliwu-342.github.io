@@ -1,18 +1,19 @@
 (() => {
   'use strict';
+
   const experimentGroups = [
-    {id:'A', label:'单体 ReAct', path:'单体 Planner 承担规划和业务执行，再由 Speaker 组织答复。',
-      question:'同一批商家问题，原链路在哪一步开始答偏？',
-      check:'先核对最终答复与工具证据，再记录每条轨迹的工具次数、Token 用量和端到端延迟。'},
-    {id:'B', label:'结构化拆分', path:'Planner 输出结构化任务，Business Agent 按任务取证，Speaker 汇总。',
-      question:'只交接业务域、主需、参数与计划，下游能否找对技能？',
-      check:'核对支付场景和渠道是否完整，Business Agent 是否围绕当前诉求查证。对照 A 组的意图判定和答复质量。'},
-    {id:'C', label:'补充上下文', path:'沿用 B 组的任务契约，另传和当前诉求有关的历史事实。',
-      question:'“刚才那笔”指的是哪笔交易？补充上一轮已确认的场景，会不会查错业务？',
-      check:'在相同多轮样本上对照 B 组，检查历史指代能否还原、是否重复追问、证据是否仍对应本轮诉求。'},
-    {id:'D', label:'简单问题直达', path:'对信息充分的轻量诉求，Planner 将答复依据交给 Speaker。',
-      question:'哪些咨询可以省去业务执行，哪些仍然必须取证？',
-      check:'在简单问题上核对答复质量、Token 和 P95/P99 延迟；在需要取证的问题上检查错误跳过 Business Agent 的情形。'}
+    {id:'A', label:'单体 ReAct', path:'Planner 既判断诉求又负责查询，Speaker 组织答复。',
+      question:'商家问支付设置，系统在哪一步把“不能选”当成“没开通”？',
+      check:'逐项比对商家原话、工具结果与回复。记录首次出现无依据判断的节点，以及工具次数、Token 用量和端到端延迟。'},
+    {id:'B', label:'结构化拆分', path:'Planner 输出结构化任务，Business Agent 按目标取证，Speaker 根据证据回答。',
+      question:'拆开角色后，两种支付方式是否都能查到对应规则？',
+      check:'对照 A 组，检查交易场景与渠道是否齐全、是否选对业务技能，以及答复是否区分通用规则与本店状态。'},
+    {id:'C', label:'补充上下文', path:'在 B 组的任务中补充与本轮有关的历史事实。',
+      question:'商家说“同一张券”，助手能否沿用上轮场景，同时保留另一位顾客付款渠道未知这一点？',
+      check:'与 B 组比较指代还原、重复追问和无依据归因。重点检查有没有把一人付款成功推断为两种渠道均正常。'},
+    {id:'D', label:'简单问题直达', path:'商家改问信息清单后，Planner 将已有事实交给 Speaker，跳过业务查询。',
+      question:'省去一次查询，哪些答复仍然完整？',
+      check:'检查清单是否遗漏关键信息，记录 Token 用量和 P95、P99 延迟。用首轮支付异常反查是否误跳过了取证。'}
   ];
   const sections = [
     ['contract','规划与取证'],['history','多轮上下文'],['training','Planner 训练样本'],['evaluation','四组离线对照']
@@ -24,8 +25,8 @@
     const panel = document.createElement('section');
     panel.className='tech-section svd';
     panel.setAttribute('aria-label','检查客服任务交接与离线对照');
-    panel.innerHTML='<h3>一次支付咨询怎样交给下游</h3>'+
-      '<p class="svd-intro">我参与了 Planner 的结构化交接与条件路由设计。这里用一个改写的团购支付问题，展示不同节点各自拿到什么信息。</p>'+
+    panel.innerHTML='<h3>从商家提问到取证计划</h3>'+
+      '<p class="svd-intro">同一张团购券，首轮查规则，第二轮缩小排查范围，第三轮只需列清单。下面用模拟会话拆解分流依据。</p>'+
       '<div class="svd-switch" role="group" aria-label="选择技术视图"></div><div class="svd-body"></div>';
     const nav=panel.querySelector('.svd-switch');
     const body=panel.querySelector('.svd-body');
@@ -45,8 +46,8 @@
       }
     }
     function showEvaluation(){
-      body.innerHTML='<h4>同一批样本，改变哪项设计？</h4>'+
-        '<p>997 条例行样例用于定位意图误判、技能误调和规划错误。下列四组是离线实验设计，指标列出每组要核验的问题。</p>'+
+      body.innerHTML='<h4>同一批样本，怎样比较四种设计？</h4>'+
+        '<p>997 条例行评测样例用于定位意图误判、技能误调和规划错误。切换对照组，查看各自的检查方法。</p>'+
         '<div class="svd-picks" role="group" aria-label="选择离线对照组"></div><div class="svd-eval" aria-live="polite"></div>';
       const output=body.querySelector('.svd-eval');
       function select(id) {
@@ -58,36 +59,74 @@
       select(group);
     }
     function showHistory(){
-      body.innerHTML='<h4>“刚才那笔”需要沿用哪些信息？</h4>'+
-        '<blockquote>上一轮，商家已说明是顾客在线购买团购。本轮追问：“刚才那笔换了个顾客也一样，下一步查什么？”</blockquote>'+
+      body.innerHTML='<h4>另一位顾客付得了，能证明什么？</h4>'+
+        '<blockquote>还是刚才那张券。另一位顾客能付款，最先那位按你说的试了还是选不了。</blockquote>'+
         '<div class="svd-picks" role="group" aria-label="选择上下文条件"></div><div class="svd-context" aria-live="polite"></div>';
       const output=body.querySelector('.svd-context');
       function select(id) {
         history=id;
         output.innerHTML=id==='included'?
-          '<dl>'+lane('已知场景','顾客在线购买团购。上一轮提到的微信支付与支付宝仍是当前核查对象。')+
-          lane('本轮更新','商家报告换一位顾客后仍可复现。这是商家观察，尚不能确定支付渠道的配置状态。')+
-          lane('下一步','沿用已确认的场景查规则与可见状态。若结果仍不足，再确认支付页提示和影响范围。')+'</dl>':
-          '<dl>'+lane('只看当前话语','只能得知另一位顾客也碰到同一现象。“刚才那笔”的交易场景和支付渠道均待确认。')+
-          lane('下一步','补齐指代的交易场景与渠道，再选取证路径。可从已有记录恢复的参数，应先从记录读取。')+'</dl>';
+          '<dl>'+lane('沿用上轮','顾客购买抖音团购，微信支付和支付宝都选不了。')+
+          lane('新增事实','同一张券有一人能付款，另一人重试仍失败。成功订单使用的渠道未知，无法据此判定两种渠道都正常。')+
+          lane('此时再追问','确认另一位顾客用了哪种支付方式，以及原顾客在哪一步遇到了什么提示。可提供原文或遮住姓名、电话和支付信息的页面截图。')+'</dl>':
+          '<dl>'+lane('本轮可见','同一张券出现两种付款结果。仅凭这句话无法还原交易入口和具体支付方式。')+
+          lane('还缺什么','需要恢复上一轮的交易场景和受影响渠道，否则会重复询问商家已经提供的信息。')+'</dl>';
       }
       addChoices(body.querySelector('.svd-picks'),[['current','仅本轮'],['included','本轮＋相关历史']],'svdHistory',history,select);
       select(history);
     }
     function showTraining(){
-      body.innerHTML='<h4>怎样把一段客服轨迹变成 Planner 监督样本？</h4>'+
-        '<p>我参与了新 Planner 的 SFT 方案设计。下面沿用同一则支付咨询，说明输入、标签和质检分别要保留什么。</p>'+
-        '<dl>'+lane('训练输入','使用作出规划时已经可见的商家问题、所指交易场景和相关历史。后续工具才查到的渠道状态要留给执行阶段。')+
-        lane('监督目标','从历史对话与 ReAct 轨迹反解析业务域、主需、参数、目标和浅层步骤，形成结构化标签。此例的目标是核实两种渠道的适用条件与状态。')+
-        lane('人工核验','可用能力更强的模型生成候选标签，再逐项核对商家原话。把“无法选择”标成“账户未开通”引入了尚未查证的原因，应退回修正。')+'</dl>';
+      body.innerHTML='<h4>如何避免把事后结果写进训练标签？</h4>'+
+        '<p>我参与了 Planner 的 SFT 方案设计。以首次咨询为例，把输入截在商家提问结束时。</p>'+
+        '<dl>'+lane('训练输入','保留商家原话和当时已知的场景、渠道、城市与行业。第二轮才知道另一位顾客能付款，这条信息不能提前出现。')+
+        lane('监督目标','从历史 ReAct 轨迹提取业务域、主需和诉求。每条诉求配上概述、关键参数和取证计划，再标记本轮是否需要继续调查。')+
+        lane('人工核验','核对两种支付方式是否齐全。把“无法选择”标成“未开通”，或把“先查规则”标成“先索要截图”，都应退回修正。')+'</dl>';
     }
     function showContract(){
-      body.innerHTML='<h4>商家具体想解决什么？</h4><blockquote>“顾客买我们店的团购，结账时选不了微信支付和支付宝，我该怎么设置？”</blockquote>'+
-        '<dl>'+lane('Planner｜确定主需','归入资金结算，提取线上团购和两种渠道，把核查适用条件与当前状态列为目标。')+
-        lane('Business Agent｜取得证据','按目标选择业务技能，分别核对渠道规则和可见状态。缺少账户状态时，保留这个待核查项。')+
-        lane('Speaker｜组织答复','先说明查到的适用条件和可操作的下一步。仍然无法定位，再请商家补充报错原文和影响范围。')+'</dl>'+
-        '<details class="svd-json"><summary>查看这个例子的任务 JSON</summary><pre></pre></details>';
-      body.querySelector('pre').textContent=JSON.stringify(window.serviceExampleContract(),null,2);
+      const task=window.serviceExampleContract();
+      const need=task['主需问题列表'][0];
+      const request=need['用户诉求'][0];
+      const guide=request.planner_react_guide;
+      body.innerHTML='<h4>顾客选不了支付方式，门店就需要开通吗？</h4>'+
+        '<blockquote>我在南京开宠物店。顾客买抖音团购时，微信和支付宝都选不了。店里需要开通吗？怎么设置？</blockquote>'+
+        '<dl class="svd-fields"></dl>'+
+        '<div class="svd-boundary"><strong>答复依据</strong>模拟指引列出了商品范围、下单入口、订单提示和渠道开通记录。查询没有返回门店记录，助手可以说明如何核对，无法判定门店未开通。</div>'+
+        '<details class="svd-json"><summary>查看首轮 Planner JSON</summary><pre></pre></details>';
+      const fields=body.querySelector('.svd-fields');
+      function field(label, key, value) {
+        const row=document.createElement('div');
+        row.className='svd-lane';
+        const title=document.createElement('dt');
+        const name=document.createElement('code');
+        const content=document.createElement('dd');
+        name.textContent=key;
+        title.append(label,name);
+        content.textContent=value;
+        row.append(title,content);
+        fields.append(row);
+        return content;
+      }
+      field('业务分类','主需问题列表',need['业务域']+' · '+need['主需问题']);
+      field('本轮目标','用户诉求',request['诉求']);
+      const params=field('商家已提供','关键参数','');
+      params.className='svd-params';
+      for(const [label,value] of Object.entries(request['关键参数'])){
+        const item=document.createElement('span');
+        item.textContent=label+' · '+(Array.isArray(value)?value.join('、'):value);
+        params.append(item);
+      }
+      field('取证开关','requires_further_investigation',task.requires_further_investigation?
+        '开启。Business Agent 先核对两种渠道的适用规则，首轮可以直接给出排查方法。':'关闭。Speaker 按已有信息答复。');
+      const plan=field('执行计划','planner_react_guide',guide.objective);
+      const steps=document.createElement('ol');
+      for(const step of guide.steps){
+        const item=document.createElement('li');
+        item.textContent=step;
+        steps.append(item);
+      }
+      plan.append(steps);
+      field('答复要求','planner_directive',task.planner_directive);
+      body.querySelector('pre').textContent=JSON.stringify(task,null,2);
     }
     function switchView(id) {
       if(id==='evaluation')showEvaluation();

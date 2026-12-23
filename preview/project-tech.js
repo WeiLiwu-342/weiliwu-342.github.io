@@ -14,9 +14,9 @@ window.portfolioProjectTech = {
     { name: '鲁棒平面拟合', detail: '利用前表面的深度点估计平面和水平偏角，再结合开口边界测量叉孔的净宽与净高。界面分别标记实测值、估算值和不可用项。' },
   ],
   service: [
-    { name: "多智能体编排", detail: "Planner 提取商家的诉求和待查参数，业务 Agent 核实交易状态，Speaker 根据查到的证据组织回复。" },
-    { name: "ReAct 工具调用", detail: "业务 Agent 根据上一步查到的信息选择下一次工具调用。例如先定位支付渠道，再核对该渠道是否可用。" },
-    { name: "JSON Schema", detail: "用固定字段传递业务域、交易参数、取证目标和执行步骤，下游可以区分商家描述与已核实的信息。" },
+    { name: "多智能体编排", detail: "Planner 拆解商家诉求并决定是否取证。业务 Agent 查规则和状态，Speaker 只根据已有证据组织答复。" },
+    { name: "ReAct 工具调用", detail: "业务 Agent 根据取证目标核对支付规则和每个渠道的回执。只拿到微信回执时，支付宝仍待核实。" },
+    { name: "JSON Schema", detail: "按主需和诉求组织关键参数、目标与步骤，校验嵌套字段和开关类型。工具回执留在执行阶段。" },
     { name: "SFT 样本构建", detail: "从历史客服对话和 ReAct 轨迹中提取意图、参数与计划，经过人工质检后作为 Planner 的监督微调样本。" },
   ],
   energy: [
